@@ -1,17 +1,30 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AgendaCard } from './agenda-card.component';
+import { AgendaCardComponent } from './agenda-card.component';
+import { AgendaItem } from '../../models/agenda-item.model';
 
-describe('AgendaCard', () => {
-  let component: AgendaCard;
-  let fixture: ComponentFixture<AgendaCard>;
+describe('AgendaCardComponent', () => {
+  let component: AgendaCardComponent;
+  let fixture: ComponentFixture<AgendaCardComponent>;
+
+  const item: AgendaItem = {
+    id: 1,
+    nombre: 'Tarea de prueba',
+    descripcion: 'Descripción de prueba',
+    categoria: 'Estudios',
+    fecha: new Date('2026-11-24'),
+    prioridad: 1,
+    destacado: false
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AgendaCard],
+      imports: [AgendaCardComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AgendaCard);
+    fixture = TestBed.createComponent(AgendaCardComponent);
+    fixture.componentRef.setInput('item', item);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

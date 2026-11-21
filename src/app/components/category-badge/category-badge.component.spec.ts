@@ -1,17 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CategoryBadge } from './category-badge.component';
+import { CategoryBadgeComponent } from './category-badge.component';
 
-describe('CategoryBadge', () => {
-  let component: CategoryBadge;
-  let fixture: ComponentFixture<CategoryBadge>;
+describe('CategoryBadgeComponent', () => {
+  let component: CategoryBadgeComponent;
+  let fixture: ComponentFixture<CategoryBadgeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CategoryBadge],
+      imports: [CategoryBadgeComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CategoryBadge);
+    fixture = TestBed.createComponent(CategoryBadgeComponent);
+    fixture.componentRef.setInput('categoria', 'Estudios');
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

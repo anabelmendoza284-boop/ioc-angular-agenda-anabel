@@ -1,24 +1,41 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app.component';
+import { of } from 'rxjs';
+import { AgendaService } from './services/agenda.service';
+import { AppComponent } from './app.component';
 
-describe('App', () => {
+describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [AppComponent],
+      providers: [
+        {
+          provide: AgendaService,
+          useValue: {
+            items$: of([]),
+            cargando$: of(false),
+            error$: of(null),
+            cargar: () => undefined,
+            buscar: () => undefined,
+            reintentar: () => undefined,
+            comprobarTermino: () => of(true)
+          }
+        }
+      ]
     })
       .compileComponents();
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
   it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, ioc-angular-agenda-anabel');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Agenda Personal');
   });
 });

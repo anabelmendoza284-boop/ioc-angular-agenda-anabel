@@ -1,17 +1,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AgendaFilter } from './agenda-filter.component';
+import { of } from 'rxjs';
+import { AgendaService } from '../../services/agenda.service';
+import { AgendaFilterComponent } from './agenda-filter.component';
 
-describe('AgendaFilter', () => {
-  let component: AgendaFilter;
-  let fixture: ComponentFixture<AgendaFilter>;
+describe('AgendaFilterComponent', () => {
+  let component: AgendaFilterComponent;
+  let fixture: ComponentFixture<AgendaFilterComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AgendaFilter],
+      imports: [AgendaFilterComponent],
+      providers: [
+        {
+          provide: AgendaService,
+          useValue: { comprobarTermino: () => of(true) }
+        }
+      ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AgendaFilter);
+    fixture = TestBed.createComponent(AgendaFilterComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

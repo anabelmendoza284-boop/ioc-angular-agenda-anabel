@@ -1,64 +1,90 @@
 <div class="filtros">
-  <form #filtroForm="ngForm" (ngSubmit)="aplicarFiltro()">
-  <label for="buscar">Buscar tarea</label>
-  <input
-  id="buscar"
-  type="text"
-  name="texto"
-  required
-  minlength="3"
-  placeholder="Buscar..."
-  [(ngModel)]="texto"
-  #textoInput="ngModel">
-  
-  @if (textoInput.hasError('minlength') && textoInput.touched) {
+  <form [formGroup]="filtroForm" (ngSubmit)="aplicarFiltro()">
+    <label for="buscar">Buscar tarea</label>
+    <input
+      id="buscar"
+      type="text"
+      formControlName="texto"
+      placeholder="Escribe al menos 3 caracteres"
+      [attr.aria-invalid]="
+        filtroForm.controls.texto.invalid &&
+        (filtroForm.controls.texto.touched || filtroForm.controls.texto.dirty)
+      "
+      aria-describedby="ayuda-busqueda"
+    />
 
-  <p class="error">
-    El texto debe tener al menos 3 caracteres.
-  </p>
+    <p id="ayuda-busqueda">
+      Escribe al menos 3 caracteres para comprobar si hay resultados.
+    </p>
 
-}
+    @if (
+      filtroForm.controls.texto.hasError('required') &&
+      filtroForm.controls.texto.touched
+    ) {
+      <p class="error" role="alert">Escribe un término de búsqueda.</p>
+    }
 
-  <label for="categoria">
-    Categoría
-  </label>
-  <select
-  id="categoria"
-  name="categoria"
-  [(ngModel)]="categoria">
+    @if (
+      filtroForm.controls.texto.hasError('minlength') &&
+      filtroForm.controls.texto.touched
+    ) {
+      <p class="error" role="alert">
+        El texto debe tener al menos 3 caracteres.
+      </p>
+    }
 
-    <option value="">
-      Todas
-    </option>
+    @if (filtroForm.controls.texto.pending) {
+      <p role="status">Comprobando si hay resultados...</p>
+    }
 
-    <option value="Estudios">
-      Estudios
-    </option>
+    @if (
+      filtroForm.controls.texto.hasError('sinResultados') &&
+      filtroForm.controls.texto.touched
+    ) {
+      <p class="error" role="alert">
+        No hay tareas que coincidan con ese término.
+      </p>
+    }
 
-    <option value="Salud">
-      Salud
-    </option>
+    @if (
+      filtroForm.controls.texto.valid &&
+      filtroForm.controls.texto.touched
+    ) {
+      <p class="correcto" role="status">Hay resultados para esa búsqueda.</p>
+    }
 
-    <option value="Personal">
-      Personal
-    </option>
+    <label for="categoria">Categoría</label>
+    <select id="categoria" formControlName="categoria">
+      <option value="">Todas</option>
+      <option value="Estudios">Estudios</option>
+      <option value="Salud">Salud</option>
+      <option value="Personal">Personal</option>
+      <option value="Trabajo">Trabajo</option>
+      <option value="Deporte">Deporte</option>
+    </select>
 
-    <option value="Trabajo">
-      Trabajo
-    </option>
+    <button
+      type="submit"
+      [disabled]="filtroForm.invalid || filtroForm.pending"
+    >
+      Aplicar
+    </button>
 
-    <option value="Deporte">
-      Deporte
-    </option>
-
-  </select>
-
-  <button type="submit" [disabled]="filtroForm.invalid">
-  Aplicar
-  </button>
-
-  <button type="button" (click)="limpiarFiltro()">
-    Limpiar
-  </button>
+    <button type="button" (click)="limpiarFiltro()">Limpiar</button>
   </form>
+
+  @if (historial.length > 0) {
+    <section aria-labelledby="historial-titulo">
+      <h2 id="historial-titulo">Historial de búsquedas</h2>
+      <ul>
+        @for (termino of historial; track termino) {
+          <li>
+            <button type="button" (click)="seleccionarBusqueda(termino)">
+              {{ termino }}
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 </div>

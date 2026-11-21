@@ -57,3 +57,38 @@ https://github.com/anabelmendoza284-boop/ioc-angular-agenda-anabel
 - `AgendaListComponent`: mostra la llista de tasques.
 - `AgendaCardComponent`: mostra el resum d'una tasca i permet seleccionar-la.
 - `CategoryBadgeComponent`: mostra la categoria de la tasca com una etiqueta.
+
+
+## EAC3: integració amb serveis i formularis
+
+### Versions i comandes
+
+- Angular: 22.2.0
+- json-server: 0.17.4
+- Instal·lació: `npm install`
+- API: `npm run api`
+- Aplicació Angular: `ng serve`
+
+### Branca de treball
+
+- `ra3-serveis`
+
+### API
+
+- Fitxer de dades: `db.json`
+- URL: `http://localhost:3000/agenda`
+
+### Serveis
+
+- `AgendaService`: `src/app/services/agenda.service.ts`
+- Centralització de la URL: `src/app/services/api.config.ts`
+- Documentació: [Serveis](docs/serveis.md)
+
+### Models i adaptadors
+
+- Documentació: [Models i adaptadors](docs/models.md)
+
+### Formularis
+
+- Formulari reactiu de cerca: `src/app/components/agenda-filter/agenda-filter.component.ts`
+- Documentació: [Formularis](docs/formularis.md)

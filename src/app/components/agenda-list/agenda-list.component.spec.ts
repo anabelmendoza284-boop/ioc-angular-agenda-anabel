@@ -1,17 +1,32 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AgendaList } from './agenda-list.component';
+import { AgendaItem } from '../../models/agenda-item.model';
+import { AgendaListComponent } from './agenda-list.component';
 
-describe('AgendaList', () => {
-  let component: AgendaList;
-  let fixture: ComponentFixture<AgendaList>;
+describe('AgendaListComponent', () => {
+  let component: AgendaListComponent;
+  let fixture: ComponentFixture<AgendaListComponent>;
+
+  const items: AgendaItem[] = [
+    {
+      id: 1,
+      nombre: 'Tarea de prueba',
+      descripcion: 'Descripción de prueba',
+      categoria: 'Estudios',
+      fecha: new Date('2026-11-24'),
+      prioridad: 1,
+      destacado: false
+    }
+  ];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AgendaList],
+      imports: [AgendaListComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AgendaList);
+    fixture = TestBed.createComponent(AgendaListComponent);
+    fixture.componentRef.setInput('items', items);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
