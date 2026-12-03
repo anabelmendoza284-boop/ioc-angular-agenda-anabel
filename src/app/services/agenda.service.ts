@@ -64,12 +64,18 @@ export class AgendaService {
   }
 
   cargar(): void {
-    this.solicitudesBusqueda.next('');
-  }
+  this.solicitudesBusqueda.next('');
+}
 
-  buscar(termino: string): void {
-    this.solicitudesBusqueda.next(termino);
-  }
+obtenerPorId(id: string): Observable<AgendaItem> {
+  return this.http
+    .get<AgendaApiItem>(`${AGENDA_API_URL}/${id}`, { cache: 'no-store' })
+    .pipe(map(adaptarAgendaItem));
+}
+
+buscar(termino: string): void {
+  this.solicitudesBusqueda.next(termino);
+}
 
   reintentar(): void {
     this.solicitudesBusqueda.next(this.ultimoTermino);

@@ -3,3 +3,19 @@
   width: min(100%, 48rem);
   margin-inline: auto;
 }
+.agenda-viewport {
+  display: block;
+  width: 100%;
+  height: 480px;
+}
+
+.agenda-row {
+  height: 190px;
+  box-sizing: border-box;
+  padding-bottom: 12px;
+}
+
+.agenda-row app-agenda-card {
+  display: block;
+  height: 100%;
+}

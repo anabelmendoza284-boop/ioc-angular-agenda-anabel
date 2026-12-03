@@ -1,0 +1,25 @@
+<section class="login">
+  <h2>Iniciar sesión</h2>
+  <p>Credenciales de prueba: usuario <strong>alumna</strong>, contraseña <strong>agenda123</strong>.</p>
+
+  <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()">
+    <label for="usuario">Usuario</label>
+    <input id="usuario" type="text" formControlName="usuario" autocomplete="username" />
+
+    <label for="contrasena">Contraseña</label>
+    <input
+      id="contrasena"
+      type="password"
+      formControlName="contrasena"
+      autocomplete="current-password"
+    />
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="formulario.invalid">Entrar</button>
+  </form>
+
+  <a routerLink="/agenda">Volver a la agenda</a>
+</section>

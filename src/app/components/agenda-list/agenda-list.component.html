@@ -1,8 +1,8 @@
-@for (item of items; track item.id) {
-
-  <app-agenda-card
-    [item]="item"
-    (seleccionar)="seleccionarItem($event)">
-  </app-agenda-card>
-
-}
+<cdk-virtual-scroll-viewport class="agenda-viewport" itemSize="190">
+  <div class="agenda-row" *cdkVirtualFor="let item of items">
+    <app-agenda-card
+      [item]="item"
+      (seleccionar)="seleccionarItem($event)">
+    </app-agenda-card>
+  </div>
+</cdk-virtual-scroll-viewport>

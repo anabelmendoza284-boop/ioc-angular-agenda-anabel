@@ -1,0 +1,53 @@
+<a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+<main id="contenido" class="container">
+  <app-agenda-filter
+    [valoresIniciales]="filtrosIniciales"
+    (aplicar)="aplicarFiltros($event)"
+    (limpiar)="limpiarFiltros()">
+  </app-agenda-filter>
+
+  <p class="result-count" role="status" aria-live="polite">
+    Resultados: {{ itemsFiltrados.length }}
+  </p>
+
+  @if (cargando$ | async) {
+    <p class="loading-state" role="status">Cargando tareas...</p>
+  } @else {
+    @if (error$ | async; as error) {
+      <section class="error-banner" role="alert">
+        <p>{{ error }}</p>
+        <button type="button" (click)="reintentar()">Reintentar</button>
+      </section>
+    } @else {
+      @if (itemsFiltrados.length > 0) {
+        @defer (on viewport) {
+       <app-agenda-list
+          [items]="itemsFiltrados"
+         (seleccionar)="seleccionarItem($event)">
+       </app-agenda-list>
+    } @placeholder {
+  <p>La lista de tareas se cargará aquí.</p>
+}
+      } @else {
+        <p class="empty-state" role="status">
+          No se encontraron resultados.
+        </p>
+      }
+    }
+  }
+
+  @if (elementoSeleccionado) {
+    <section class="detalle">
+      <h2>Detalle: {{ elementoSeleccionado.nombre }}</h2>
+      <p><strong>Nombre:</strong> {{ elementoSeleccionado.nombre }}</p>
+      <p><strong>Descripción:</strong> {{ elementoSeleccionado.descripcion }}</p>
+      <p><strong>Categoría:</strong> {{ elementoSeleccionado.categoria }}</p>
+      <p><strong>Prioridad:</strong> {{ elementoSeleccionado.prioridad }}</p>
+      <p>
+        <strong>Fecha:</strong>
+        {{ elementoSeleccionado.fecha | date: 'dd/MM/yyyy' }}
+      </p>
+    </section>
+  }
+</main>

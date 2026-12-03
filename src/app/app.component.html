@@ -1,49 +1,26 @@
-<a href="#contenido" class="skip-link">Saltar al contenido principal</a>
-<header><h1>{{ title }}</h1></header>
+<header>
+  <h1>{{ title }}</h1>
 
-<main id="contenido" class="container">
-  <app-agenda-filter
-    (aplicar)="aplicarFiltros($event)"
-    (limpiar)="limpiarFiltros()">
-  </app-agenda-filter>
+  <nav aria-label="Navegación principal">
+    <a routerLink="/agenda" routerLinkActive="ruta-activa" ariaCurrentWhenActive="page">Agenda</a>
+  <a
+  routerLink="/login"
+  routerLinkActive="ruta-activa"
+  ariaCurrentWhenActive="page"
+>
+  Login
+</a>
 
-  <p class="result-count" role="status" aria-live="polite">
-    Resultados: {{ itemsFiltrados.length }}
-  </p>
+<a
+  routerLink="/privado"
+  routerLinkActive="ruta-activa"
+  ariaCurrentWhenActive="page"
+>
+  Zona privada
+</a>
+  </nav>
+</header>
 
-  @if (cargando$ | async) {
-    <p class="loading-state" role="status">Cargando tareas...</p>
-  } @else {
-    @if (error$ | async; as error) {
-      <section class="error-banner" role="alert">
-        <p>{{ error }}</p>
-        <button type="button" (click)="reintentar()">Reintentar</button>
-      </section>
-    } @else {
-      @if (itemsFiltrados.length > 0) {
-        <app-agenda-list
-          [items]="itemsFiltrados"
-          (seleccionar)="seleccionarItem($event)">
-        </app-agenda-list>
-      } @else {
-        <p class="empty-state" role="status">
-          No se encontraron resultados.
-        </p>
-      }
-    }
-  }
-
-  @if (elementoSeleccionado) {
-    <section class="detalle">
-      <h2>Detalle: {{ elementoSeleccionado.nombre }}</h2>
-      <p><strong>Nombre:</strong> {{ elementoSeleccionado.nombre }}</p>
-      <p><strong>Descripción:</strong> {{ elementoSeleccionado.descripcion }}</p>
-      <p><strong>Categoría:</strong> {{ elementoSeleccionado.categoria }}</p>
-      <p><strong>Prioridad:</strong> {{ elementoSeleccionado.prioridad }}</p>
-      <p>
-        <strong>Fecha:</strong>
-        {{ elementoSeleccionado.fecha | date:'dd/MM/yyyy' }}
-      </p>
-    </section>
-  }
+<main>
+  <router-outlet></router-outlet>
 </main>

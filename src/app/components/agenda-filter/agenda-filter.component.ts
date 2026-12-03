@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import {
   AbstractControl,
   AsyncValidatorFn,
@@ -32,6 +32,10 @@ export class AgendaFilterComponent {
     categoria: new FormControl('', { nonNullable: true })
   });
 
+  @Input()
+   set valoresIniciales(valores: { texto: string; categoria: string }) {
+   this.filtroForm.patchValue(valores, { emitEvent: false });
+   }
   @Output()
   aplicar = new EventEmitter<{ texto: string; categoria: string }>();
 

@@ -52,3 +52,11 @@ app-agenda-list { display: block; }
   .container { padding: 1rem; }
   .detalle { overflow-wrap: anywhere; }
 }
+
+nav a.ruta-activa {
+  color: white;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+

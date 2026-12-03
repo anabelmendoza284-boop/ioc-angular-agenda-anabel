@@ -92,3 +92,30 @@ https://github.com/anabelmendoza284-boop/ioc-angular-agenda-anabel
 
 - Formulari reactiu de cerca: `src/app/components/agenda-filter/agenda-filter.component.ts`
 - Documentació: [Formularis](docs/formularis.md)
+
+## EAC4: navegación, arquitectura y rendimiento
+
+### Comandos
+
+- Instalar dependencias: `npm install`
+- Ejecutar la API: `npm run api`
+- Ejecutar Angular: `ng serve`
+- Compilar para producción: `ng build`
+
+### Rama y rutas
+
+- Rama de trabajo: `ra4-navegacio`
+- `/agenda`: catálogo y búsqueda; carga lazy con `loadComponent`.
+- `/agenda/:id`: detalle de una tarea.
+- `/login`: inicio de sesión.
+- `/privado`: ruta protegida con `authGuard`.
+- `**`: redirige a `/agenda`.
+
+La zona privada se prueba con el usuario `alumna` y la contraseña `agenda123`. Si se intenta acceder sin iniciar sesión, `returnUrl` permite volver a la ruta solicitada después de entrar.
+
+### Decisiones de rendimiento
+
+- `AgendaListComponent` y `AgendaCardComponent` usan `ChangeDetectionStrategy.OnPush`.
+- `AgendaListComponent` virtualiza las tareas con Angular CDK, `cdk-virtual-scroll-viewport` y `*cdkVirtualFor`.
+- La lista se difiere con `@defer (on viewport)` hasta acercarse a la pantalla.
+- El router usa `PreloadAllModules`, configurado en `src/app/app.config.ts`.

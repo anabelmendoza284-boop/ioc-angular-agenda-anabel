@@ -1,0 +1,39 @@
+<a routerLink="/agenda" queryParamsHandling="preserve">Volver a la agenda</a>
+
+@if (item(); as tarea) {
+  <h2>{{ tarea.nombre }}</h2>
+
+  <nav aria-label="Pestañas del detalle">
+    <a
+      [routerLink]="[]"
+      [queryParams]="{ tab: 'resumen' }"
+      queryParamsHandling="merge"
+      [attr.aria-current]="tabActiva() === 'resumen' ? 'page' : null"
+    >
+      Resumen
+    </a>
+
+    <a
+      [routerLink]="[]"
+      [queryParams]="{ tab: 'descripcion' }"
+      queryParamsHandling="merge"
+      [attr.aria-current]="tabActiva() === 'descripcion' ? 'page' : null"
+    >
+      Descripción
+    </a>
+  </nav>
+
+  @if (tabActiva() === 'resumen') {
+    <section class="detalle">
+      <p><strong>Categoría:</strong> {{ tarea.categoria }}</p>
+      <p><strong>Prioridad:</strong> {{ tarea.prioridad }}</p>
+      <p><strong>Fecha:</strong> {{ tarea.fecha | date: 'dd/MM/yyyy' }}</p>
+    </section>
+  } @else {
+    <section class="detalle">
+      <p>{{ tarea.descripcion }}</p>
+    </section>
+  }
+} @else {
+  <p>No se encontró esa tarea.</p>
+}
